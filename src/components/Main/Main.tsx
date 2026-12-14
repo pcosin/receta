@@ -24,28 +24,35 @@ export default function Main() {
     }
 
     return(
-        <>
-    <form action={handleSubmit}>
-            <input name="query" placeholder="Mandioca" />
-        <button type="submit">Añadir</button>
+        <main className="main container">
+    <div className="intro">
+        <h2 className="intro__title">¿Qué hay en tu cocina?</h2>
+        <p className="intro__text">Agregá al menos 4 ingredientes y Chef Claude te sugiere una receta.</p>
+    </div>
+
+    <form action={handleSubmit} className="add-ingredient-form">
+            <input name="query" placeholder="Ej: mandioca" aria-label="Agregar ingrediente" className="add-ingredient-form__input" autoComplete="off" />
+        <button type="submit" className="btn btn--primary">+ Añadir</button>
     </form>
+
+    {ingredientes.length === 0 && <p className="empty-state">Todavía no agregaste ingredientes.</p>}
 
    
 
-    {ingredientes.length > 0 && <section>
-        <h2>Ingredients on hand:</h2>
+    {ingredientes.length > 0 && <section className="section">
+        <h2 className="section__title">Ingredients on hand:</h2>
         <ul className="ingredients-list" aria-live="polite">{lista}</ul>
-            {ingredientes.length > 3 && <div className="get-recipe-container">
+            {ingredientes.length >= 3 && <div className="get-recipe-container">
             <div>
                 <h3>Ready for a recipe?</h3>
                 <p>Generate a recipe from your list of ingredients.</p>
                 </div>
-                    <button onClick={recipeShown}>Preguntar a Claude por una receta</button>
+                    <button onClick={recipeShown} className="btn btn--accent">Preguntar a Claude por una receta</button>
                 </div>}
             </section>}
 
-    {showRecipe && <section>
-        <h2>Chef Claude Recommends:</h2>
+    {showRecipe && <section className="section">
+        <h2 className="section__title">Chef Claude Recommends:</h2>
             <article className="suggested-recipe-container" aria-live="polite">
                 <p>Based on the ingredients you have available, I would recommend making a simple a delicious <strong>Beef Bolognese Pasta</strong>. Here is the recipe:</p>
                 <h3>Beef Bolognese Pasta</h3>
@@ -77,6 +84,6 @@ export default function Main() {
                 </article>
             </section>}
 
-        </>
+        </main>
     )
 }
